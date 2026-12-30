@@ -1,3 +1,14 @@
+---
+title: Resume Information Extractor
+emoji: 📄
+colorFrom: blue
+colorTo: indigo
+sdk: gradio
+sdk_version: "6.34.0"
+app_file: app.py
+pinned: false
+---
+
 # Resume Information Extractor
 
 An LLM-powered application that extracts structured candidate information from resumes in PDF format. The system combines **LangChain, Google Gemini, Pydantic structured output, guardrails, Redis caching, Langfuse observability, automated evaluation, and Gradio** into an end-to-end resume processing pipeline.
