@@ -212,8 +212,6 @@ def extract_resume_information(resume_text: str) -> dict:
         }
     )
 
-    langfuse_handler.flush()
-
     # Output guardrail
     validated_result = validate_resume_output(result)
 
