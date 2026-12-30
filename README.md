@@ -14,6 +14,14 @@ pinned: false
 
 An LLM-powered application that extracts structured candidate information from resumes in PDF format. The system combines **LangChain, Google Gemini, Pydantic structured output, guardrails, Redis caching, Langfuse observability, automated evaluation, and Gradio** into an end-to-end resume processing pipeline.
 
+## Live Demo
+
+🚀 **Try the deployed application:** https://huggingface.co/spaces/anveshhirve14/resume-information-extractor
+
+## Deployment
+
+The application is deployed on **Hugging Face Spaces** using the **ZeroGPU** runtime. The production deployment uses environment-based secrets for Gemini, Langfuse, and Upstash Redis.
+
 ## Overview
 
 Resume information is often stored in unstructured formats such as PDF documents, making it difficult to process candidate information automatically.
@@ -264,7 +272,8 @@ The extraction chains are executed using LangChain's runnable components, with p
 | Observability | Langfuse |
 | Environment Management | python-dotenv |
 | Testing / Evaluation | Custom evaluation pipeline |
-| Containerization | Docker |
+| Deployment | Hugging Face Spaces (ZeroGPU) |
+| Local Infrastructure | Docker (Redis) |
 | Version Control | Git & GitHub |
 
 ## Project Structure
@@ -344,7 +353,7 @@ Create a `.env` file:
 GEMINI_API_KEY=your_gemini_api_key
 LANGFUSE_SECRET_KEY=your_langfuse_secret_key
 LANGFUSE_PUBLIC_KEY=your_langfuse_public_key
-LANGFUSE_HOST=your_langfuse_host
+LANGFUSE_BASE_URL=your_langfuse_base_url
 ```
 
 Never commit the `.env` file to GitHub.
