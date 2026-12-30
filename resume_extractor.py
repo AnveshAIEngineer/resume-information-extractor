@@ -10,6 +10,7 @@ from langchain_core.prompts import ChatPromptTemplate
 from langchain_google_genai import ChatGoogleGenerativeAI
 from cache import get_cached_result, set_cached_result
 from observability import trace_resume_extraction
+from langfuse import get_client
 from langfuse.langchain import CallbackHandler
 
 from guardrails import (
@@ -20,6 +21,7 @@ from guardrails import (
 
 
 load_dotenv()
+langfuse = get_client()
 langfuse_handler = CallbackHandler()
 
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
@@ -209,6 +211,8 @@ def extract_resume_information(resume_text: str) -> dict:
             "callbacks": [langfuse_handler]
         }
     )
+
+    langfuse_handler.flush()
 
     # Output guardrail
     validated_result = validate_resume_output(result)
