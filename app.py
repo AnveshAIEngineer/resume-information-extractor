@@ -1,3 +1,4 @@
+import spaces
 import gradio as gr
 from pypdf import PdfReader
 
@@ -27,7 +28,7 @@ def extract_text_from_pdf(pdf_file):
 # ============================================================
 # RESUME EXTRACTION
 # ============================================================
-
+@spaces.GPU
 def extract_resume(pdf_file):
 
     if pdf_file is None:
